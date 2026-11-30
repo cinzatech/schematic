@@ -2,9 +2,9 @@
 
 <% unless dsl_builtin_requires.empty? %><%= dsl_builtin_requires %>
 
-<% end %>module <%= @module_name %>
+<% end %>module <%= @document_module %>
 <%= declaration_open %>
-    extend T::Sig
+    extend ::T::Sig
     <% unless @property_keys.empty? %>
     <%= original_keys_constant %>
 

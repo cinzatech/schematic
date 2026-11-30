@@ -21,7 +21,10 @@ module M
     end
 
     def self.coerce_address(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Address])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Defs::Address]
+      )
     end
 
     def self.from_h(hash)

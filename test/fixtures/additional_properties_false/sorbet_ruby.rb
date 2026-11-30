@@ -2,24 +2,25 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
-    ORIGINAL_KEYS = T.let({ "name" => :name }.freeze, T::Hash[String, Symbol])
+    ORIGINAL_KEYS =
+      ::T.let({ "name" => :name }.freeze, ::T::Hash[String, Symbol])
 
-    sig { params(name: T.nilable(String)).void }
+    sig { params(name: ::T.nilable(String)).void }
     def initialize(name: nil)
       @name = name
     end
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :name
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       new(name: hash["name"])
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["name"] = @name unless @name.nil?

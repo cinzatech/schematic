@@ -31,11 +31,11 @@ module M
     end
 
     def self.coerce_defs(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::Defs])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Props::Defs])
     end
 
     def self.coerce_named(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Named])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Defs::Named])
     end
 
     def self.from_h(hash)

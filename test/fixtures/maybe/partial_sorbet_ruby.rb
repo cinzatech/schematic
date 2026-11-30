@@ -5,10 +5,10 @@ require_relative "../coercion_helper"
 module M
   class Partial
     class Schema
-      extend T::Sig
+      extend ::T::Sig
 
       ORIGINAL_KEYS =
-        T.let(
+        ::T.let(
           {
             "firstName" => :first_name,
             "age" => :age,
@@ -19,19 +19,19 @@ module M
             "nickname" => :nickname,
             "voids" => :voids
           }.freeze,
-          T::Hash[String, Symbol]
+          ::T::Hash[String, Symbol]
         )
 
       sig do
         params(
-          first_name: Maybe[T.nilable(String)],
-          nickname: Maybe[T.nilable(String)],
-          age: Maybe[T.nilable(Integer)],
-          tag: Maybe[T.nilable(String)],
-          address: Maybe[T.nilable(Partial::Schema::Props::Address)],
-          tags: Maybe[T.nilable(T::Array[String])],
-          labels: Maybe[T.nilable(T::Hash[String, Integer])],
-          voids: Maybe[T.nilable(T::Array[NilClass])]
+          first_name: Maybe[::T.nilable(String)],
+          nickname: Maybe[::T.nilable(String)],
+          age: Maybe[::T.nilable(Integer)],
+          tag: Maybe[::T.nilable(String)],
+          address: Maybe[::T.nilable(Partial::Schema::Props::Address)],
+          tags: Maybe[::T.nilable(::T::Array[String])],
+          labels: Maybe[::T.nilable(::T::Hash[String, Integer])],
+          voids: Maybe[::T.nilable(::T::Array[NilClass])]
         ).void
       end
       def initialize(
@@ -53,58 +53,58 @@ module M
         @nickname = nickname
         @voids = voids
 
-        @_extra = T.let({}, T::Hash[String, T.anything])
+        @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
       end
 
       # The legal first name.
-      sig { returns(Maybe[T.nilable(String)]) }
+      sig { returns(Maybe[::T.nilable(String)]) }
       attr_accessor :first_name
 
-      sig { returns(Maybe[T.nilable(Integer)]) }
+      sig { returns(Maybe[::T.nilable(Integer)]) }
       attr_accessor :age
 
-      sig { returns(Maybe[T.nilable(String)]) }
+      sig { returns(Maybe[::T.nilable(String)]) }
       attr_accessor :tag
 
-      sig { returns(Maybe[T.nilable(Partial::Schema::Props::Address)]) }
+      sig { returns(Maybe[::T.nilable(Partial::Schema::Props::Address)]) }
       attr_accessor :address
 
-      sig { returns(Maybe[T.nilable(T::Array[String])]) }
+      sig { returns(Maybe[::T.nilable(::T::Array[String])]) }
       attr_accessor :tags
 
-      sig { returns(Maybe[T.nilable(T::Hash[String, Integer])]) }
+      sig { returns(Maybe[::T.nilable(::T::Hash[String, Integer])]) }
       attr_accessor :labels
 
-      sig { returns(Maybe[T.nilable(String)]) }
+      sig { returns(Maybe[::T.nilable(String)]) }
       attr_accessor :nickname
 
-      sig { returns(Maybe[T.nilable(T::Array[NilClass])]) }
+      sig { returns(Maybe[::T.nilable(::T::Array[NilClass])]) }
       attr_accessor :voids
 
-      sig { params(key: String).returns(T.anything) }
+      sig { params(key: String).returns(::T.anything) }
       def [](key)
         @_extra[key]
       end
 
-      sig { params(key: String, value: T.anything).returns(T.anything) }
+      sig { params(key: String, value: ::T.anything).returns(::T.anything) }
       def []=(key, value)
         @_extra[key] = value
       end
 
-      sig { params(value: T.untyped).returns(T.untyped) }
+      sig { params(value: ::T.untyped).returns(::T.untyped) }
       def self.coerce_address(value)
         ::M::CoercionHelper.coerce_spec(
           value,
-          [:class, M::Partial::Schema::Props::Address]
+          [:class, ::M::Partial::Schema::Props::Address]
         )
       end
 
-      sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+      sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
       def self.from_h(hash)
         instance =
           new(
             first_name:
-              T.unsafe(
+              ::T.unsafe(
                 (
                   if hash.key?("firstName")
                     M::Maybe.from(hash["firstName"])
@@ -114,15 +114,15 @@ module M
                 )
               ),
             age:
-              T.unsafe(
+              ::T.unsafe(
                 hash.key?("age") ? M::Maybe.from(hash["age"]) : M::Maybe.empty
               ),
             tag:
-              T.unsafe(
+              ::T.unsafe(
                 hash.key?("tag") ? M::Maybe.from(hash["tag"]) : M::Maybe.empty
               ),
             address:
-              T.unsafe(
+              ::T.unsafe(
                 (
                   if hash.key?("address")
                     M::Maybe.from(coerce_address(hash["address"]))
@@ -132,11 +132,11 @@ module M
                 )
               ),
             tags:
-              T.unsafe(
+              ::T.unsafe(
                 hash.key?("tags") ? M::Maybe.from(hash["tags"]) : M::Maybe.empty
               ),
             labels:
-              T.unsafe(
+              ::T.unsafe(
                 (
                   if hash.key?("labels")
                     M::Maybe.from(hash["labels"])
@@ -146,7 +146,7 @@ module M
                 )
               ),
             nickname:
-              T.unsafe(
+              ::T.unsafe(
                 (
                   if hash.key?("nickname")
                     M::Maybe.from(hash["nickname"])
@@ -156,7 +156,7 @@ module M
                 )
               ),
             voids:
-              T.unsafe(
+              ::T.unsafe(
                 (
                   if hash.key?("voids")
                     M::Maybe.from(hash["voids"])
@@ -175,7 +175,7 @@ module M
         instance
       end
 
-      sig { returns(T::Hash[String, T.untyped]) }
+      sig { returns(::T::Hash[String, ::T.untyped]) }
       def to_h
         result = {}
         case @first_name
@@ -184,7 +184,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@first_name)
+          ::T.absurd(@first_name)
         end
         case @age
         when M::Maybe::Present
@@ -192,7 +192,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@age)
+          ::T.absurd(@age)
         end
         case @tag
         when M::Maybe::Present
@@ -200,7 +200,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@tag)
+          ::T.absurd(@tag)
         end
         case @address
         when M::Maybe::Present
@@ -208,7 +208,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@address)
+          ::T.absurd(@address)
         end
         case @tags
         when M::Maybe::Present
@@ -216,7 +216,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@tags)
+          ::T.absurd(@tags)
         end
         case @labels
         when M::Maybe::Present
@@ -224,7 +224,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@labels)
+          ::T.absurd(@labels)
         end
         case @nickname
         when M::Maybe::Present
@@ -232,7 +232,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@nickname)
+          ::T.absurd(@nickname)
         end
         case @voids
         when M::Maybe::Present
@@ -240,7 +240,7 @@ module M
         when M::Maybe::Absent
           nil
         else
-          T.absurd(@voids)
+          ::T.absurd(@voids)
         end
         @_extra.each { |key, value| result[key] = value }
         result

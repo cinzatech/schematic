@@ -12,11 +12,11 @@ module M
 
     sig do
       params(
-        log: T.nilable(T::Array[Time]),
-        window: T.nilable(T::Array[T.any(Date, Time)]),
-        rates: T.nilable(T::Hash[String, Time]),
-        milestone: T.nilable(T.any(Date, Integer)),
-        amount: T.nilable(T.any(Time, Schema::Defs::Money))
+        log: ::T.nilable(::T::Array[Time]),
+        window: ::T.nilable(::T::Array[::T.any(Date, Time)]),
+        rates: ::T.nilable(::T::Hash[String, Time]),
+        milestone: ::T.nilable(::T.any(Date, Integer)),
+        amount: ::T.nilable(::T.any(Time, Schema::Defs::Money))
       ).void
     end
     def initialize(
@@ -28,83 +28,85 @@ module M
     )
     end
 
-    sig { returns(T.nilable(T::Array[Time])) }
+    sig { returns(::T.nilable(::T::Array[Time])) }
     def log
     end
 
-    sig { params(log: T.nilable(T::Array[Time])).void }
+    sig { params(log: ::T.nilable(::T::Array[Time])).void }
     def log=(log)
     end
 
-    sig { returns(T.nilable(T::Array[T.any(Date, Time)])) }
+    sig { returns(::T.nilable(::T::Array[::T.any(Date, Time)])) }
     def window
     end
 
-    sig { params(window: T.nilable(T::Array[T.any(Date, Time)])).void }
+    sig { params(window: ::T.nilable(::T::Array[::T.any(Date, Time)])).void }
     def window=(window)
     end
 
-    sig { returns(T.nilable(T::Hash[String, Time])) }
+    sig { returns(::T.nilable(::T::Hash[String, Time])) }
     def rates
     end
 
-    sig { params(rates: T.nilable(T::Hash[String, Time])).void }
+    sig { params(rates: ::T.nilable(::T::Hash[String, Time])).void }
     def rates=(rates)
     end
 
-    sig { returns(T.nilable(T.any(Date, Integer))) }
+    sig { returns(::T.nilable(::T.any(Date, Integer))) }
     def milestone
     end
 
-    sig { params(milestone: T.nilable(T.any(Date, Integer))).void }
+    sig { params(milestone: ::T.nilable(::T.any(Date, Integer))).void }
     def milestone=(milestone)
     end
 
-    sig { returns(T.nilable(T.any(Time, Schema::Defs::Money))) }
+    sig { returns(::T.nilable(::T.any(Time, Schema::Defs::Money))) }
     def amount
     end
 
-    sig { params(amount: T.nilable(T.any(Time, Schema::Defs::Money))).void }
+    sig { params(amount: ::T.nilable(::T.any(Time, Schema::Defs::Money))).void }
     def amount=(amount)
     end
 
-    sig { params(key: String).returns(T.nilable(Date)) }
+    sig { params(key: String).returns(::T.nilable(Date)) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.nilable(Date)).returns(T.nilable(Date)) }
+    sig do
+      params(key: String, value: ::T.nilable(Date)).returns(::T.nilable(Date))
+    end
     def []=(key, value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_extra(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_log(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_window(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_rates(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_milestone(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_amount(value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

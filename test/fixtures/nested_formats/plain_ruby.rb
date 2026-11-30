@@ -77,7 +77,7 @@ module M
         [
           :union,
           [
-            [:class, M::Schema::Defs::Money],
+            [:class, ::M::Schema::Defs::Money],
             [:coerce, ::M::CoercionHelper::Coercers::DateTime]
           ]
         ]

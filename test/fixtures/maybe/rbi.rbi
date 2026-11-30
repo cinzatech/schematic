@@ -16,13 +16,13 @@ module M
     sig do
       params(
         first_name: String,
-        nickname: T.nilable(String),
-        age: Maybe[T.nilable(Integer)],
-        tag: Maybe[T.nilable(String)],
-        address: Maybe[T.nilable(Schema::Props::Address)],
-        tags: Maybe[T.nilable(T::Array[String])],
-        labels: Maybe[T.nilable(T::Hash[String, Integer])],
-        voids: Maybe[T.nilable(T::Array[NilClass])]
+        nickname: ::T.nilable(String),
+        age: Maybe[::T.nilable(Integer)],
+        tag: Maybe[::T.nilable(String)],
+        address: Maybe[::T.nilable(Schema::Props::Address)],
+        tags: Maybe[::T.nilable(::T::Array[String])],
+        labels: Maybe[::T.nilable(::T::Hash[String, Integer])],
+        voids: Maybe[::T.nilable(::T::Array[NilClass])]
       ).void
     end
     def initialize(
@@ -46,79 +46,79 @@ module M
     def first_name=(first_name)
     end
 
-    sig { returns(Maybe[T.nilable(Integer)]) }
+    sig { returns(Maybe[::T.nilable(Integer)]) }
     def age
     end
 
-    sig { params(age: Maybe[T.nilable(Integer)]).void }
+    sig { params(age: Maybe[::T.nilable(Integer)]).void }
     def age=(age)
     end
 
-    sig { returns(Maybe[T.nilable(String)]) }
+    sig { returns(Maybe[::T.nilable(String)]) }
     def tag
     end
 
-    sig { params(tag: Maybe[T.nilable(String)]).void }
+    sig { params(tag: Maybe[::T.nilable(String)]).void }
     def tag=(tag)
     end
 
-    sig { returns(Maybe[T.nilable(Schema::Props::Address)]) }
+    sig { returns(Maybe[::T.nilable(Schema::Props::Address)]) }
     def address
     end
 
-    sig { params(address: Maybe[T.nilable(Schema::Props::Address)]).void }
+    sig { params(address: Maybe[::T.nilable(Schema::Props::Address)]).void }
     def address=(address)
     end
 
-    sig { returns(Maybe[T.nilable(T::Array[String])]) }
+    sig { returns(Maybe[::T.nilable(::T::Array[String])]) }
     def tags
     end
 
-    sig { params(tags: Maybe[T.nilable(T::Array[String])]).void }
+    sig { params(tags: Maybe[::T.nilable(::T::Array[String])]).void }
     def tags=(tags)
     end
 
-    sig { returns(Maybe[T.nilable(T::Hash[String, Integer])]) }
+    sig { returns(Maybe[::T.nilable(::T::Hash[String, Integer])]) }
     def labels
     end
 
-    sig { params(labels: Maybe[T.nilable(T::Hash[String, Integer])]).void }
+    sig { params(labels: Maybe[::T.nilable(::T::Hash[String, Integer])]).void }
     def labels=(labels)
     end
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     def nickname
     end
 
-    sig { params(nickname: T.nilable(String)).void }
+    sig { params(nickname: ::T.nilable(String)).void }
     def nickname=(nickname)
     end
 
-    sig { returns(Maybe[T.nilable(T::Array[NilClass])]) }
+    sig { returns(Maybe[::T.nilable(::T::Array[NilClass])]) }
     def voids
     end
 
-    sig { params(voids: Maybe[T.nilable(T::Array[NilClass])]).void }
+    sig { params(voids: Maybe[::T.nilable(::T::Array[NilClass])]).void }
     def voids=(voids)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_address(value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

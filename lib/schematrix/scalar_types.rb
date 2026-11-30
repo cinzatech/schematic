@@ -22,9 +22,9 @@ module Schematrix
     [TYPE_STRING, nil] => ScalarType.new(sorbet: "String", rbs: "String"),
     [TYPE_INTEGER, nil] => ScalarType.new(sorbet: "Integer", rbs: "Integer"),
     [TYPE_NUMBER, nil] => ScalarType.new(sorbet: "Numeric", rbs: "Numeric"),
-    [TYPE_BOOLEAN, nil] => ScalarType.new(sorbet: "T::Boolean", rbs: "bool"),
+    [TYPE_BOOLEAN, nil] => ScalarType.new(sorbet: "::T::Boolean", rbs: "bool"),
     [TYPE_NULL, nil] => ScalarType.new(sorbet: "NilClass", rbs: "nil"),
-    [TYPE_BOTTOM, nil] => ScalarType.new(sorbet: "T.noreturn", rbs: "top"),
+    [TYPE_BOTTOM, nil] => ScalarType.new(sorbet: "::T.noreturn", rbs: "top"),
     [TYPE_STRING, "date"] =>
       ScalarType.new(sorbet: "Date", rbs: "Date", coercer: Coercers::Date),
     [TYPE_STRING, "date-time"] =>

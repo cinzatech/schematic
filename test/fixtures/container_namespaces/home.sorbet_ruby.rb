@@ -4,32 +4,32 @@ module M
   class Schema
     module Props
       class Home
-        extend T::Sig
+        extend ::T::Sig
 
         ORIGINAL_KEYS =
-          T.let({ "street" => :street }.freeze, T::Hash[String, Symbol])
+          ::T.let({ "street" => :street }.freeze, ::T::Hash[String, Symbol])
 
-        sig { params(street: T.nilable(String)).void }
+        sig { params(street: ::T.nilable(String)).void }
         def initialize(street: nil)
           @street = street
 
-          @_extra = T.let({}, T::Hash[String, T.anything])
+          @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
         end
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(::T.nilable(String)) }
         attr_accessor :street
 
-        sig { params(key: String).returns(T.anything) }
+        sig { params(key: String).returns(::T.anything) }
         def [](key)
           @_extra[key]
         end
 
-        sig { params(key: String, value: T.anything).returns(T.anything) }
+        sig { params(key: String, value: ::T.anything).returns(::T.anything) }
         def []=(key, value)
           @_extra[key] = value
         end
 
-        sig { params(hash: T::Hash[String, T.untyped]).returns(Home) }
+        sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Home) }
         def self.from_h(hash)
           instance = new(street: hash["street"])
 
@@ -41,7 +41,7 @@ module M
           instance
         end
 
-        sig { returns(T::Hash[String, T.untyped]) }
+        sig { returns(::T::Hash[String, ::T.untyped]) }
         def to_h
           result = {}
           result["street"] = @street unless @street.nil?

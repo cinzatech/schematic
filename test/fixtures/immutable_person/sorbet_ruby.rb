@@ -2,26 +2,26 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let(
+      ::T.let(
         {
           "firstName" => :first_name,
           "lastName" => :last_name,
           "age" => :age,
           "color" => :color
         }.freeze,
-        T::Hash[String, Symbol]
+        ::T::Hash[String, Symbol]
       )
 
     sig do
       params(
         first_name: String,
         last_name: String,
-        age: T.nilable(Integer),
-        color: T.nilable(String),
-        _extra: T::Hash[String, T.anything]
+        age: ::T.nilable(Integer),
+        color: ::T.nilable(String),
+        _extra: ::T::Hash[String, ::T.anything]
       ).void
     end
     def initialize(first_name:, last_name:, age: nil, color: "blue", _extra: {})
@@ -29,7 +29,7 @@ module M
       @last_name = last_name
       @age = age
       @color = color
-      @_extra = T.let(_extra.freeze, T::Hash[String, T.anything])
+      @_extra = ::T.let(_extra.freeze, ::T::Hash[String, ::T.anything])
       freeze
     end
 
@@ -39,13 +39,13 @@ module M
     sig { returns(String) }
     attr_reader :last_name
 
-    sig { returns(T.nilable(Integer)) }
+    sig { returns(::T.nilable(Integer)) }
     attr_reader :age
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_reader :color
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
@@ -54,10 +54,10 @@ module M
       params(
         first_name: String,
         last_name: String,
-        age: T.nilable(Integer),
-        color: T.nilable(String),
-        _extra: T::Hash[String, T.anything]
-      ).returns(T.self_type)
+        age: ::T.nilable(Integer),
+        color: ::T.nilable(String),
+        _extra: ::T::Hash[String, ::T.anything]
+      ).returns(::T.self_type)
     end
     def with(
       first_name: @first_name,
@@ -75,7 +75,7 @@ module M
       )
     end
 
-    sig { params(other: T.untyped).returns(T::Boolean) }
+    sig { params(other: ::T.untyped).returns(::T::Boolean) }
     def ==(other)
       other.is_a?(self.class) && other.first_name == @first_name &&
         other.last_name == @last_name && other.age == @age &&
@@ -89,7 +89,7 @@ module M
       [self.class, @first_name, @last_name, @age, @color, @_extra].hash
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       kwargs = {}
       kwargs[:first_name] = hash["firstName"]
@@ -103,7 +103,7 @@ module M
       new(**kwargs)
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["firstName"] = @first_name unless @first_name.nil?
@@ -116,7 +116,7 @@ module M
 
     protected
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     attr_reader :_extra
   end
 end

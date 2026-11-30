@@ -57,7 +57,7 @@ module M
       def self.coerce_address(value)
         ::M::CoercionHelper.coerce_spec(
           value,
-          [:class, M::Partial::Schema::Props::Address]
+          [:class, ::M::Partial::Schema::Props::Address]
         )
       end
 

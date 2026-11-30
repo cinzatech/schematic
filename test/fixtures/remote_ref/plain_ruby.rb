@@ -34,15 +34,15 @@ module M
     end
 
     def self.coerce_shipping_address(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Address])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Address])
     end
 
     def self.coerce_billing_address(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::PostalAddress])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::PostalAddress])
     end
 
     def self.coerce_contact(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Address::Props::Zip])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Address::Props::Zip])
     end
 
     def self.from_h(hash)

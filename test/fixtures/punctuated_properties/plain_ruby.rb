@@ -27,7 +27,7 @@ module M
     def self.coerce_web_hook(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:class, M::Schema::Props::WebHook]
+        [:class, ::M::Schema::Props::WebHook]
       )
     end
 

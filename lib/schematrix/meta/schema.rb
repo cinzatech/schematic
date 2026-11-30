@@ -271,147 +271,147 @@ module Schematrix::Meta
     def self.coerce_definitions(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_dependencies(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_defs(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_prefix_items(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:array, [:class, Schematrix::Meta::Schema]]
+        [:array, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_items(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_contains(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_additional_properties(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_properties(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_pattern_properties(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_dependent_schemas(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, Schematrix::Meta::Schema]]
+        [:map, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_property_names(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_if_(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_then_(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_else_(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_all_of(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:array, [:class, Schematrix::Meta::Schema]]
+        [:array, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_any_of(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:array, [:class, Schematrix::Meta::Schema]]
+        [:array, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_one_of(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:array, [:class, Schematrix::Meta::Schema]]
+        [:array, [:class, ::Schematrix::Meta::Schema]]
       )
     end
 
     def self.coerce_not_(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_unevaluated_items(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_unevaluated_properties(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 
     def self.coerce_content_schema(value)
       ::Schematrix::Meta::CoercionHelper.coerce_spec(
         value,
-        [:class, Schematrix::Meta::Schema]
+        [:class, ::Schematrix::Meta::Schema]
       )
     end
 

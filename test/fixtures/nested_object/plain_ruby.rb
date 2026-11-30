@@ -21,7 +21,10 @@ module M
     end
 
     def self.coerce_child(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::Child])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Props::Child]
+      )
     end
 
     def self.from_h(hash)

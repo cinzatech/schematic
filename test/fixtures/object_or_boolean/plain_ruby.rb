@@ -21,7 +21,7 @@ module M
     end
 
     def self.coerce_meta(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::Meta])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Props::Meta])
     end
 
     def self.from_h(hash)

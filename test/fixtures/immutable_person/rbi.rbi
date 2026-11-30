@@ -13,9 +13,9 @@ module M
       params(
         first_name: String,
         last_name: String,
-        age: T.nilable(Integer),
-        color: T.nilable(String),
-        _extra: T::Hash[String, T.anything]
+        age: ::T.nilable(Integer),
+        color: ::T.nilable(String),
+        _extra: ::T::Hash[String, ::T.anything]
       ).void
     end
     def initialize(first_name:, last_name:, age: nil, color: "blue", _extra: {})
@@ -29,15 +29,15 @@ module M
     def last_name
     end
 
-    sig { returns(T.nilable(Integer)) }
+    sig { returns(::T.nilable(Integer)) }
     def age
     end
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     def color
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
@@ -45,21 +45,21 @@ module M
       params(
         first_name: String,
         last_name: String,
-        age: T.nilable(Integer),
-        color: T.nilable(String),
-        _extra: T::Hash[String, T.anything]
-      ).returns(T.self_type)
+        age: ::T.nilable(Integer),
+        color: ::T.nilable(String),
+        _extra: ::T::Hash[String, ::T.anything]
+      ).returns(::T.self_type)
     end
     def with(
-      first_name: T.untyped,
-      last_name: T.untyped,
-      age: T.untyped,
-      color: T.untyped,
-      _extra: T.untyped
+      first_name: ::T.untyped,
+      last_name: ::T.untyped,
+      age: ::T.untyped,
+      color: ::T.untyped,
+      _extra: ::T.untyped
     )
     end
 
-    sig { params(other: T.anything).returns(T::Boolean) }
+    sig { params(other: ::T.anything).returns(::T::Boolean) }
     def ==(other)
     end
 
@@ -69,17 +69,17 @@ module M
     def hash
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
 
     protected
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def _extra
     end
   end

@@ -4,36 +4,40 @@ require_relative "coercion_helper"
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
-    ORIGINAL_KEYS = T.let({ "child" => :child }.freeze, T::Hash[String, Symbol])
+    ORIGINAL_KEYS =
+      ::T.let({ "child" => :child }.freeze, ::T::Hash[String, Symbol])
 
-    sig { params(child: T.nilable(Schema::Props::Child)).void }
+    sig { params(child: ::T.nilable(Schema::Props::Child)).void }
     def initialize(child: nil)
       @child = child
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
-    sig { returns(T.nilable(Schema::Props::Child)) }
+    sig { returns(::T.nilable(Schema::Props::Child)) }
     attr_accessor :child
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_child(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::Child])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Props::Child]
+      )
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance = new(child: coerce_child(hash["child"]))
 
@@ -45,7 +49,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["child"] = self.class.coerce_child(@child) unless @child.nil?

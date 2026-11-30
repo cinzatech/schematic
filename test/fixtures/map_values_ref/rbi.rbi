@@ -4,35 +4,39 @@ module M
   class Schema
     ORIGINAL_KEYS = { "vars" => :vars }.freeze
 
-    sig { params(vars: T.nilable(T::Hash[String, Schema::Defs::Value])).void }
+    sig do
+      params(vars: ::T.nilable(::T::Hash[String, Schema::Defs::Value])).void
+    end
     def initialize(vars: nil)
     end
 
-    sig { returns(T.nilable(T::Hash[String, Schema::Defs::Value])) }
+    sig { returns(::T.nilable(::T::Hash[String, Schema::Defs::Value])) }
     def vars
     end
 
-    sig { params(vars: T.nilable(T::Hash[String, Schema::Defs::Value])).void }
+    sig do
+      params(vars: ::T.nilable(::T::Hash[String, Schema::Defs::Value])).void
+    end
     def vars=(vars)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_vars(value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

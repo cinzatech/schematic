@@ -17,11 +17,11 @@ module Schematrix
         # T.untyped, which admits the guard and stays honest about
         # the runtime values from_h passes.
         UNTYPABLE_SLOT_TYPES = %w[
-          T.anything
+          ::T.anything
           NilClass
-          T.noreturn
-          T.nilable(NilClass)
-          T.nilable(T.noreturn)
+          ::T.noreturn
+          ::T.nilable(NilClass)
+          ::T.nilable(::T.noreturn)
         ].freeze
 
         private
@@ -35,12 +35,14 @@ module Schematrix
         # T.anything, which no covariant Maybe accepts; erase the
         # loaded slot back to untyped so it assigns where it must.
         def maybe_loaded(expression, _name)
-          "T.unsafe(#{expression})"
+          "::T.unsafe(#{expression})"
         end
 
         def slot_type(type)
-          return "T.untyped" if UNTYPABLE_SLOT_TYPES.include?(type)
-          return "T.untyped" if type.start_with?("T.all(", "T.nilable(T.all(")
+          return "::T.untyped" if UNTYPABLE_SLOT_TYPES.include?(type)
+          if type.start_with?("::T.all(", "::T.nilable(::T.all(")
+            return "::T.untyped"
+          end
 
           type
         end
@@ -52,7 +54,7 @@ module Schematrix
         # typed: strict ivars carry a T.let, and freeze lands inside
         # it so the assignment stays typed.
         def immutable_catch_all_assignment
-          "@_extra = T.let(_extra.freeze, T::Hash[String, #{
+          "@_extra = ::T.let(_extra.freeze, ::T::Hash[String, #{
             sorbet_additional_properties_type
           }])"
         end
@@ -85,7 +87,7 @@ module Schematrix
         # Bodies call property readers on the other side; T.anything
         # admits no calls, so the parameter types as T.untyped here.
         def sorbet_equality_signature
-          "sig { params(other: T.untyped).returns(T::Boolean) }"
+          "sig { params(other: ::T.untyped).returns(::T::Boolean) }"
         end
 
         # The constant carries type annotations in typed: strict
@@ -97,8 +99,8 @@ module Schematrix
             @property_keys.map do |original, name|
               "  #{original.inspect} => #{name.inspect}"
             end
-          "ORIGINAL_KEYS = T.let(\n{#{pairs.join(",\n")}\n}.freeze, " \
-            "T::Hash[String, Symbol])"
+          "ORIGINAL_KEYS = ::T.let(\n{#{pairs.join(",\n")}\n}.freeze, " \
+            "::T::Hash[String, Symbol])"
         end
 
         # Bodies read slots out of the document hash and call methods
@@ -107,31 +109,31 @@ module Schematrix
         def sorbet_from_h_signature
           [
             "sig do",
-            "  params(hash: T::Hash[String, T.untyped])",
+            "  params(hash: ::T::Hash[String, ::T.untyped])",
             "    .returns(#{own_class_name})",
             "end",
           ].join("\n")
         end
 
         def sorbet_to_h_signature
-          "sig { returns(T::Hash[String, T.untyped]) }"
+          "sig { returns(::T::Hash[String, ::T.untyped]) }"
         end
 
         # The coercion plumbing dispatches on runtime classes before
         # its results reach typed kwargs; only T.untyped checks along
         # that whole path.
         def sorbet_coercion_signature
-          "sig { params(value: T.untyped).returns(T.untyped) }"
+          "sig { params(value: ::T.untyped).returns(::T.untyped) }"
         end
 
         def sorbet_coercion_helper_signature
-          "sig { params(value: T.untyped, klass: T.untyped).returns(" \
-            "T.untyped) }"
+          "sig { params(value: ::T.untyped, klass: ::T.untyped).returns(" \
+            "::T.untyped) }"
         end
 
         def sorbet_spec_helper_signature
-          "sig { params(value: T.untyped, spec: T.untyped).returns(" \
-            "T.untyped) }"
+          "sig { params(value: ::T.untyped, spec: ::T.untyped).returns(" \
+            "::T.untyped) }"
         end
       end
     end

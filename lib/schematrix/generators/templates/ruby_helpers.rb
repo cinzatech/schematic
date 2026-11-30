@@ -401,7 +401,7 @@ module Schematrix
               case @#{name}
               when #{maybe_reference}::Present then result[#{key}] = #{converted}
               when #{maybe_reference}::Absent then nil
-              else T.absurd(@#{name})
+              else ::T.absurd(@#{name})
               end
             RUBY
           else
