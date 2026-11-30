@@ -29,7 +29,7 @@ module M
       end
       def entries(&block)
         target = (dsl_fields["entries"] ||= [])
-        target << M::Dsl::Schema::Props::Entries::Items.build(&block) if block
+        target << ::M::Dsl::Schema::Props::Entries::Items.build(&block) if block
         self
       end
 

@@ -91,24 +91,27 @@ module M
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_refonly(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Base])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Defs::Base])
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_both(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Base])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Defs::Base])
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_typed(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::Typed])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Props::Typed]
+      )
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_null_object(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:class, M::Schema::Props::NullObject]
+        [:class, ::M::Schema::Props::NullObject]
       )
     end
 

@@ -45,13 +45,13 @@ module M
     def self.coerce_first_name(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:class, M::Schema::Props::FirstName]
+        [:class, ::M::Schema::Props::FirstName]
       )
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_a_b(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Props::AB])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Props::AB])
     end
 
     sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }

@@ -35,7 +35,7 @@ module M
     def self.coerce_vars(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:map, [:class, M::Schema::Defs::Value]]
+        [:map, [:class, ::M::Schema::Defs::Value]]
       )
     end
 

@@ -27,7 +27,7 @@ module M
       end
       def vars(key, &block)
         target = (dsl_fields["vars"] ||= {})
-        target[key] = block ? M::Dsl::Schema::Defs::Value.build(&block) : {}
+        target[key] = block ? ::M::Dsl::Schema::Defs::Value.build(&block) : {}
         self
       end
 

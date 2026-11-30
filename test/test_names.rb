@@ -151,6 +151,61 @@ class TestNames < Minitest::Test
     end
   end
 
+  def test_a_root_class_with_the_name_of_the_root_module_loads_and_runs
+    Dir.mktmpdir do |dir|
+      write_schema(
+        dir,
+        "names_shop.json",
+        "type" => "object",
+        "properties" => {
+          "line" => {
+            "$ref" => "line.json",
+          },
+          "lines" => {
+            "type" => "array",
+            "items" => {
+              "$ref" => "line.json",
+            },
+          },
+        },
+      )
+      write_schema(
+        dir,
+        "line.json",
+        "type" => "object",
+        "properties" => {
+          "sku" => {
+            "type" => "string",
+          },
+        },
+      )
+      out = File.join(dir, "out")
+      generators = [
+        G::PlainRuby.new(out, "NamesShop"),
+        G::DslPlainRuby.new(out, "NamesShop"),
+        G::AuxiliaryFiles.new(out, "NamesShop"),
+      ]
+      Schematrix.generate(
+        generators:,
+        input_files: Dir[File.join(dir, "*.json")],
+      )
+      Dir[File.join(out, "**/*.rb")].each { |file| require file }
+
+      document =
+        NamesShop::Dsl::NamesShop.build do
+          line { sku "a" }
+          lines { sku "b" }
+        end
+      shop = NamesShop::NamesShop.from_h(document)
+
+      assert_equal(
+        { "line" => { "sku" => "a" }, "lines" => [{ "sku" => "b" }] },
+        document,
+      )
+      assert_instance_of NamesShop::Line, shop.lines.first
+    end
+  end
+
   def test_a_later_run_without_names_uses_the_default_names
     with_areas do |dir, inputs|
       out = File.join(dir, "out")

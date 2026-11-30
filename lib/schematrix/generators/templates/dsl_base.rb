@@ -233,7 +233,7 @@ module Schematrix
         # output module root through the Dsl namespace so nested
         # declarations can never shadow it.
         def qualified_builder(term)
-          term.scoped("Dsl")
+          term.absolute("Dsl")
         end
 
         def property_builder_term(name)

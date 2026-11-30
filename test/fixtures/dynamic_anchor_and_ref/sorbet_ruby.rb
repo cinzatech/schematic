@@ -43,7 +43,7 @@ module M
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_children(value)
-      ::M::CoercionHelper.coerce_spec(value, [:array, [:class, M::Schema]])
+      ::M::CoercionHelper.coerce_spec(value, [:array, [:class, ::M::Schema]])
     end
 
     sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }

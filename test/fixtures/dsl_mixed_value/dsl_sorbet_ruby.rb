@@ -28,7 +28,7 @@ module M
       end
       def option(value = nil, &block)
         if block
-          child = M::Dsl::Schema::Props::Option.build(&block)
+          child = ::M::Dsl::Schema::Props::Option.build(&block)
           current = dsl_fields["option"]
           dsl_fields["option"] = (
             if current.is_a?(Hash)

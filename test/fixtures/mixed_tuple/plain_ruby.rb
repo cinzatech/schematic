@@ -23,7 +23,7 @@ module M
     def self.coerce_pair(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:array, [:tuple, [nil, [:class, M::Schema::Defs::Address]], nil]]
+        [:array, [:tuple, [nil, [:class, ::M::Schema::Defs::Address]], nil]]
       )
     end
 

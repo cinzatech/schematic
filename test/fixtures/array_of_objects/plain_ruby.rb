@@ -23,7 +23,7 @@ module M
     def self.coerce_entries(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:array, [:class, M::Schema::Props::Entries::Items]]
+        [:array, [:class, ::M::Schema::Props::Entries::Items]]
       )
     end
 

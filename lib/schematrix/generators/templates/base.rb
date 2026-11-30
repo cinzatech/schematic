@@ -15,16 +15,11 @@ module Schematrix
           super(local ? relative : "::#{home}::#{relative}")
           @home = home
           @relative = relative
-          @local = local
         end
 
         def qualified(level = nil) = [home, level, relative].compact.join("::")
 
         def absolute(level = nil) = "::#{qualified(level)}"
-
-        # From the module of the file when the class is local, from the
-        # root otherwise.
-        def scoped(level = nil) = @local ? qualified(level) : absolute(level)
       end
 
       # Abstract base class for templates

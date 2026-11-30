@@ -39,7 +39,7 @@ module M
     def self.coerce_tagged(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:array, [:tuple, [nil], [:class, M::Schema::Defs::Address]]]
+        [:array, [:tuple, [nil], [:class, ::M::Schema::Defs::Address]]]
       )
     end
 

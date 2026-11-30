@@ -43,12 +43,18 @@ module M
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_home(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Address])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Defs::Address]
+      )
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_work(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Address])
+      ::M::CoercionHelper.coerce_spec(
+        value,
+        [:class, ::M::Schema::Defs::Address]
+      )
     end
 
     sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }

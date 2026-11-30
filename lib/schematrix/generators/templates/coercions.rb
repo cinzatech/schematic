@@ -423,7 +423,7 @@ module Schematrix
             when :coerce
               coercion_target(spec[1])
             when :class
-              spec[1].scoped
+              spec[1].absolute
             when :array, :map, :try
               spec_literal(spec[1])
             when :tuple

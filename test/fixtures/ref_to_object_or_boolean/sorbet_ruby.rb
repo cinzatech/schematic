@@ -43,14 +43,14 @@ module M
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_meta(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Meta])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Defs::Meta])
     end
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_nullable(value)
       ::M::CoercionHelper.coerce_spec(
         value,
-        [:class, M::Schema::Defs::Nullable]
+        [:class, ::M::Schema::Defs::Nullable]
       )
     end
 

@@ -31,7 +31,7 @@ module M
 
     sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_owner(value)
-      ::M::CoercionHelper.coerce_spec(value, [:class, M::Schema::Defs::Named])
+      ::M::CoercionHelper.coerce_spec(value, [:class, ::M::Schema::Defs::Named])
     end
 
     sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }

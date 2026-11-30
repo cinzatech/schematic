@@ -22,7 +22,7 @@ module M
     end
 
     def self.coerce_children(value)
-      ::M::CoercionHelper.coerce_spec(value, [:array, [:class, M::Schema]])
+      ::M::CoercionHelper.coerce_spec(value, [:array, [:class, ::M::Schema]])
     end
 
     def self.from_h(hash)
