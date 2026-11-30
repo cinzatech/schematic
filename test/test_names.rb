@@ -27,6 +27,10 @@ class TestNames < Minitest::Test
     def class_name(_locator) = @class_name
   end
 
+  class FixedModule < Schematrix::DefaultNames
+    def module_name(_locator) = @module_name
+  end
+
   G = Schematrix::Generators
 
   def test_default_names_take_the_module_and_the_file_name
@@ -103,6 +107,64 @@ class TestNames < Minitest::Test
       assert_instance_of NamesShipping::Invoice, invoice.shipment.value
       assert_kind_of NamesRoot::Maybe::Present, invoice.shipment
       assert_equal document, invoice.to_h
+    end
+  end
+
+  def test_a_class_with_the_name_of_its_module_does_not_hide_the_module
+    Dir.mktmpdir do |dir|
+      write_schema(
+        dir,
+        "names_sales.json",
+        "type" => "object",
+        "properties" => {
+          "line" => {
+            "$ref" => "line.json",
+          },
+        },
+      )
+      write_schema(
+        dir,
+        "line.json",
+        "type" => "object",
+        "properties" => {
+          "sku" => {
+            "type" => "string",
+          },
+        },
+      )
+      out = File.join(dir, "out")
+      names = FixedModule.new("NamesSales")
+      generators = [
+        G::PlainRuby.new(out, "SalesRoot", names:),
+        G::DslPlainRuby.new(out, "SalesRoot"),
+        G::AuxiliaryFiles.new(out, "SalesRoot"),
+      ]
+      Schematrix.generate(
+        generators:,
+        input_files: Dir[File.join(dir, "*.json")],
+      )
+      Dir[File.join(out, "**/*.rb")].each { |file| require file }
+
+      document = NamesSales::Dsl::NamesSales.build { line { sku "a" } }
+
+      assert_equal({ "line" => { "sku" => "a" } }, document)
+    end
+  end
+
+  def test_a_later_run_without_names_uses_the_default_names
+    with_areas do |dir, inputs|
+      out = File.join(dir, "out")
+      generator = G::PlainRuby.new(out, "Contracts")
+      other = G::Rbs.new(out, "Contracts", names: AreaNames.new("Contracts"))
+      Schematrix.generate(generators: [generator, other], input_files: inputs)
+      FileUtils.rm_rf(out)
+
+      Schematrix.generate(
+        generators: [generator],
+        input_files: [File.join(dir, "billing/api-key.json")],
+      )
+
+      assert_equal ["api_key.rb"], Dir.children(out)
     end
   end
 
@@ -221,7 +283,7 @@ class TestNames < Minitest::Test
       assert_equal %w[money.rbs order.rbs],
                    Dir.children(File.join(out, "names_billing")).sort
       assert_includes File.read(File.join(out, "names_billing/order.rbs")),
-                      "total: Money?"
+                      "total: ::NamesBilling::Money?"
     end
   end
 

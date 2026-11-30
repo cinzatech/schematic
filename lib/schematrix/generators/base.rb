@@ -144,8 +144,7 @@ module Schematrix
         @maybe = maybe
         @enums = enums
         @names = names
-        @naming =
-          Naming.new(names || DefaultNames.new(@module_name), @module_name)
+        use_names(names)
         assert_enums_valid
         assert_optionals_valid
         assert_maybe_valid
@@ -156,9 +155,10 @@ module Schematrix
       attr_reader :output_dir, :module_name, :format, :command, :enums, :names
 
       # Gives this generator the names object of the run, which may come
-      # from another generator.
+      # from another generator. nil gives the default names.
       def use_names(names)
-        @naming = Naming.new(names, @module_name)
+        @naming =
+          Naming.new(names || DefaultNames.new(@module_name), @module_name)
       end
 
       def document_class_name(uri) = @naming.class_name(uri)

@@ -168,7 +168,9 @@ These rules apply:
   coercion helper, the generated `Maybe` module and the parser
   runtime. These files stay in the output directory.
 - A reference to a class in another module starts from the root
-  (`::Shipping::Invoice`).
+  (`::Shipping::Invoice`). A reference in a module that is not the
+  `-m` module also starts from the root. Thus a class `Sales::Sales`
+  cannot hide the module `Sales` from a reference.
 - One run has one naming object. It applies to each generator of the
   run, also to a generator that did not receive it. Two different
   objects in one run raise `ArgumentError`. A generator that receives

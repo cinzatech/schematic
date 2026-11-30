@@ -3,8 +3,8 @@ require "pathname"
 module Schematrix
   module Generators
     module Templates
-      # A class name as the current file spells it: relative when the
-      # class is in the module of the file, from the root otherwise.
+      # A class name as the current file spells it: relative when it is
+      # local (see Base#class_ref), from the root otherwise.
       # `home` is the module of the class, and `relative` is the name
       # inside that module. The methods put an optional generator level
       # (Dsl, Parser) between the two.
@@ -22,7 +22,7 @@ module Schematrix
 
         def absolute(level = nil) = "::#{qualified(level)}"
 
-        # From the module of the file when the class is in it, from the
+        # From the module of the file when the class is local, from the
         # root otherwise.
         def scoped(level = nil) = @local ? qualified(level) : absolute(level)
       end
@@ -145,9 +145,13 @@ module Schematrix
 
         def document_class_name(uri) = @naming.class_name(uri)
 
+        # A reference is relative only in the root module. In another
+        # module, a class that has the name of the first module segment
+        # would hide that segment from a relative reference.
         def class_ref(uri, relative)
           home = @naming.module_name(uri)
-          ClassRef.new(home, relative, local: home == @document_module)
+          local = home == @document_module && home == @module_name
+          ClassRef.new(home, relative, local:)
         end
 
         def enum_type_reference(class_name)

@@ -91,7 +91,7 @@ module Schematrix
         end
     generators += support
     names = run_names(generators)
-    generators.each { |generator| generator.use_names(names) } if names
+    generators.each { |generator| generator.use_names(names) }
     mode = enum_mode(generators)
     enum_writers =
       generators.any? { |generator| generator.class.enum_generator? }
