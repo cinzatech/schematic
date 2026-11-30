@@ -4,7 +4,7 @@ module M
   class Schema
     ORIGINAL_KEYS = { "name" => :name, "age" => :age }.freeze
 
-    sig { params(name: String, age: T.nilable(Integer)).void }
+    sig { params(name: String, age: ::T.nilable(Integer)).void }
     def initialize(name:, age: nil)
     end
 
@@ -16,27 +16,27 @@ module M
     def name=(name)
     end
 
-    sig { returns(T.nilable(Integer)) }
+    sig { returns(::T.nilable(Integer)) }
     def age
     end
 
-    sig { params(age: T.nilable(Integer)).void }
+    sig { params(age: ::T.nilable(Integer)).void }
     def age=(age)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

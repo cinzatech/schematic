@@ -4,31 +4,31 @@ module M
   class Schema
     ORIGINAL_KEYS = { "tags" => :tags }.freeze
 
-    sig { params(tags: T.nilable(T::Hash[String, String])).void }
+    sig { params(tags: ::T.nilable(::T::Hash[String, String])).void }
     def initialize(tags: nil)
     end
 
-    sig { returns(T.nilable(T::Hash[String, String])) }
+    sig { returns(::T.nilable(::T::Hash[String, String])) }
     def tags
     end
 
-    sig { params(tags: T.nilable(T::Hash[String, String])).void }
+    sig { params(tags: ::T.nilable(::T::Hash[String, String])).void }
     def tags=(tags)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

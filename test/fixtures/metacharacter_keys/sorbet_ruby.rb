@@ -2,23 +2,23 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let(
+      ::T.let(
         {
           "x\#{1+1}y" => :x__1_1_y,
           "back\\slash" => :back_slash,
           "a\"b" => :a_b
         }.freeze,
-        T::Hash[String, Symbol]
+        ::T::Hash[String, Symbol]
       )
 
     sig do
       params(
-        x__1_1_y: T.nilable(Integer),
-        back_slash: T.nilable(String),
-        a_b: T.nilable(String)
+        x__1_1_y: ::T.nilable(Integer),
+        back_slash: ::T.nilable(String),
+        a_b: ::T.nilable(String)
       ).void
     end
     def initialize(x__1_1_y: nil, back_slash: nil, a_b: nil)
@@ -26,29 +26,29 @@ module M
       @back_slash = back_slash
       @a_b = a_b
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
-    sig { returns(T.nilable(Integer)) }
+    sig { returns(::T.nilable(Integer)) }
     attr_accessor :x__1_1_y
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :back_slash
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :a_b
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance =
         new(
@@ -65,7 +65,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["x\#{1+1}y"] = @x__1_1_y unless @x__1_1_y.nil?

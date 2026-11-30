@@ -13,11 +13,11 @@ class TestEnumRendering < Minitest::Test
                     "Hash[String, Person::Props::Labels::AdditionalProperties]"
     assert_includes rbs, "Person::Defs::Shared"
     sorbet = render(:SorbetRuby)
-    assert_includes sorbet, "T.nilable(Person::Props::Status)"
-    assert_includes sorbet, "T::Array[Person::Props::Entries::Items]"
+    assert_includes sorbet, "::T.nilable(Person::Props::Status)"
+    assert_includes sorbet, "::T::Array[Person::Props::Entries::Items]"
     assert_includes sorbet,
-                    "T::Hash[String, Person::Props::Labels::AdditionalProperties]"
-    assert_includes render(:Rbi), "T.nilable(Person::Props::Nullable)"
+                    "::T::Hash[String, Person::Props::Labels::AdditionalProperties]"
+    assert_includes render(:Rbi), "::T.nilable(Person::Props::Nullable)"
   end
 
   def test_unions_and_formats
@@ -26,29 +26,30 @@ class TestEnumRendering < Minitest::Test
     assert_includes rbs, "(1 | 2)?"
     assert_includes rbs, "attr_accessor date: Date?"
     sorbet = render(:SorbetRuby, enums: :unions, marked: false)
-    assert_includes sorbet, "T.nilable(String)"
-    assert_includes sorbet, "T.nilable(Date)"
+    assert_includes sorbet, "::T.nilable(String)"
+    assert_includes sorbet, "::T.nilable(Date)"
     assert_includes render(:Rbs), "attr_accessor date: Person::Props::Date?"
-    assert_includes render(:SorbetRuby), "T.nilable(Person::Props::Date)"
+    assert_includes render(:SorbetRuby), "::T.nilable(Person::Props::Date)"
   end
 
   def test_partials_reference_unprefixed_enums
     assert_includes render(:PartialRbs), "M::Maybe[::M::Person::Props::Status?]"
     code = render(:PartialSorbetRuby)
-    assert_includes code, "Maybe[T.nilable(::M::Person::Defs::Shared)]"
+    assert_includes code, "Maybe[::T.nilable(::M::Person::Defs::Shared)]"
     refute_includes code, "Partial::Person::Props::Status"
-    refute_includes code, "T.nilable(Partial::Person::Defs::Shared)"
+    refute_includes code, "::T.nilable(Partial::Person::Defs::Shared)"
   end
 
   def test_dsl_signatures_and_serialization_source
     code = render(:DslSorbetRuby)
-    assert_includes code, "params(value: T.nilable(::M::Person::Props::Status))"
+    assert_includes code,
+                    "params(value: ::T.nilable(::M::Person::Props::Status))"
     assert_includes code, "params(value: ::M::Person::Props::RequiredStatus)"
     assert_includes code, "params(values: ::M::Person::Props::Entries::Items)"
     assert_includes code,
                     "value: ::M::Person::Props::Labels::AdditionalProperties"
-    refute_includes code, "T.unsafe"
-    assert_includes code, "enum_value = T.let(value, T.anything)"
+    refute_includes code, "::T.unsafe"
+    assert_includes code, "enum_value = ::T.let(value, ::T.anything)"
     assert_match(
       /when ::M::Person::Props::Status\s+::M::Person::Props::Status\.coerce\(enum_value\)\s+else\s+enum_value/,
       code,
@@ -60,7 +61,7 @@ class TestEnumRendering < Minitest::Test
     assert_includes code, "when ::M::Person::Defs::Shared"
     refute_includes code, "Defs::Shared.build"
     assert_includes render(:DslRbi),
-                    "params(value: T.nilable(::M::Person::Props::Status))"
+                    "params(value: ::T.nilable(::M::Person::Props::Status))"
     assert_includes render(:DslRbs),
                     "def status: (::M::Person::Props::Status? value)"
     unions = render(:DslPlainRuby, enums: :unions)

@@ -4,35 +4,38 @@ require_relative "coercion_helper"
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
-    ORIGINAL_KEYS = T.let({ "pair" => :pair }.freeze, T::Hash[String, Symbol])
+    ORIGINAL_KEYS =
+      ::T.let({ "pair" => :pair }.freeze, ::T::Hash[String, Symbol])
 
     sig do
       params(
-        pair: T.nilable(T::Array[T.any(String, Schema::Defs::Address)])
+        pair: ::T.nilable(::T::Array[::T.any(String, Schema::Defs::Address)])
       ).void
     end
     def initialize(pair: nil)
       @pair = pair
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
-    sig { returns(T.nilable(T::Array[T.any(String, Schema::Defs::Address)])) }
+    sig do
+      returns(::T.nilable(::T::Array[::T.any(String, Schema::Defs::Address)]))
+    end
     attr_accessor :pair
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_pair(value)
       ::M::CoercionHelper.coerce_spec(
         value,
@@ -40,7 +43,7 @@ module M
       )
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance = new(pair: coerce_pair(hash["pair"]))
 
@@ -52,7 +55,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["pair"] = self.class.coerce_pair(@pair) unless @pair.nil?

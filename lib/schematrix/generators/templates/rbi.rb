@@ -40,8 +40,8 @@ module Schematrix
         # the ivar defaults of the real method spell as T.untyped and
         # the sig carries the contract.
         def rbi_with_parameters
-          parameters = property_names.map { |name| "#{name}: T.untyped" }
-          parameters << "_extra: T.untyped" unless @additional_properties.nil?
+          parameters = property_names.map { |name| "#{name}: ::T.untyped" }
+          parameters << "_extra: ::T.untyped" unless @additional_properties.nil?
           parameters.join(", ")
         end
       end

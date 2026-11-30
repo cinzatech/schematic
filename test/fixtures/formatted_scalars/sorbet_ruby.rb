@@ -4,25 +4,25 @@ require_relative "coercion_helper"
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let(
+      ::T.let(
         {
           "created_at" => :created_at,
           "birthday" => :birthday,
           "email" => :email,
           "count" => :count
         }.freeze,
-        T::Hash[String, Symbol]
+        ::T::Hash[String, Symbol]
       )
 
     sig do
       params(
         created_at: Time,
-        birthday: T.nilable(Date),
-        email: T.nilable(String),
-        count: T.nilable(Integer)
+        birthday: ::T.nilable(Date),
+        email: ::T.nilable(String),
+        count: ::T.nilable(Integer)
       ).void
     end
     def initialize(created_at:, birthday: nil, email: nil, count: nil)
@@ -31,42 +31,42 @@ module M
       @email = email
       @count = count
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
     sig { returns(Time) }
     attr_accessor :created_at
 
-    sig { returns(T.nilable(Date)) }
+    sig { returns(::T.nilable(Date)) }
     attr_accessor :birthday
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :email
 
-    sig { returns(T.nilable(Integer)) }
+    sig { returns(::T.nilable(Integer)) }
     attr_accessor :count
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_created_at(value)
       ::M::CoercionHelper::Coercers::DateTime.coerce(value)
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_birthday(value)
       ::M::CoercionHelper::Coercers::Date.coerce(value)
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance =
         new(
@@ -84,7 +84,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["created_at"] = self.class.coerce_created_at(

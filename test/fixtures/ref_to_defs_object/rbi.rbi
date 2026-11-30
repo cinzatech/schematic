@@ -4,35 +4,35 @@ module M
   class Schema
     ORIGINAL_KEYS = { "address" => :address }.freeze
 
-    sig { params(address: T.nilable(Schema::Defs::Address)).void }
+    sig { params(address: ::T.nilable(Schema::Defs::Address)).void }
     def initialize(address: nil)
     end
 
-    sig { returns(T.nilable(Schema::Defs::Address)) }
+    sig { returns(::T.nilable(Schema::Defs::Address)) }
     def address
     end
 
-    sig { params(address: T.nilable(Schema::Defs::Address)).void }
+    sig { params(address: ::T.nilable(Schema::Defs::Address)).void }
     def address=(address)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_address(value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

@@ -20,7 +20,7 @@ module Schematrix
         def enum_serialization_expression(klass, value)
           <<~RUBY.strip
             begin
-              enum_value = T.let(#{value}, T.anything)
+              enum_value = ::T.let(#{value}, ::T.anything)
               case enum_value
               when #{klass}
                 #{klass}.coerce(enum_value)
@@ -50,7 +50,7 @@ module Schematrix
         def fields_method
           <<~RUBY
             def dsl_fields
-              @dsl_fields ||= T.let({}, T.nilable(T::Hash[String, T.untyped]))
+              @dsl_fields ||= ::T.let({}, ::T.nilable(::T::Hash[String, ::T.untyped]))
             end
           RUBY
         end
@@ -64,25 +64,25 @@ module Schematrix
             @property_keys.map do |original, name|
               "  #{original.inspect} => #{name.inspect}"
             end
-          "ORIGINAL_KEYS = T.let(\n{#{pairs.join(",\n")}\n}.freeze, " \
-            "T::Hash[String, Symbol])"
+          "ORIGINAL_KEYS = ::T.let(\n{#{pairs.join(",\n")}\n}.freeze, " \
+            "::T::Hash[String, Symbol])"
         end
 
         def build_signature
           [
             "sig do",
             "  params(block: #{block_type(absolute_own_name)})",
-            "    .returns(T::Hash[String, T.untyped])",
+            "    .returns(::T::Hash[String, ::T.untyped])",
             "end",
           ].join("\n")
         end
 
         def fields_signature
-          "sig { returns(T::Hash[String, T.untyped]) }"
+          "sig { returns(::T::Hash[String, ::T.untyped]) }"
         end
 
         def to_h_signature
-          "sig { returns(T::Hash[String, T.untyped]) }"
+          "sig { returns(::T::Hash[String, ::T.untyped]) }"
         end
 
         def extra_signature
@@ -96,11 +96,11 @@ module Schematrix
                 block_type(absolute_builder(extra_builder_term))
               })."
             end
-          "sig { #{params}returns(T.self_type) }"
+          "sig { #{params}returns(::T.self_type) }"
         end
 
         def setter_signature(name, kind)
-          "sig { #{setter_sig_params(name, kind)}returns(T.self_type) }"
+          "sig { #{setter_sig_params(name, kind)}returns(::T.self_type) }"
         end
 
         def setter_sig_params(name, kind)
@@ -142,14 +142,14 @@ module Schematrix
         # module, where a relative name can hit the nested Builder
         # class.
         def block_type(klass)
-          "T.proc.bind(#{klass}).void"
+          "::T.proc.bind(#{klass}).void"
         end
 
         # Object and mixed setters branch on the block's presence, so
         # their signature declares it nilable and the branch stays
         # reachable.
         def nilable_block_type(klass)
-          "T.nilable(T.proc.bind(#{klass}).void)"
+          "::T.nilable(::T.proc.bind(#{klass}).void)"
         end
       end
     end

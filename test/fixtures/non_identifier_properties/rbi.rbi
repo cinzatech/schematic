@@ -6,50 +6,50 @@ module M
 
     sig do
       params(
-        first_name: T.nilable(Schema::Props::FirstName),
-        a_b: T.nilable(Schema::Props::AB)
+        first_name: ::T.nilable(Schema::Props::FirstName),
+        a_b: ::T.nilable(Schema::Props::AB)
       ).void
     end
     def initialize(first_name: nil, a_b: nil)
     end
 
-    sig { returns(T.nilable(Schema::Props::FirstName)) }
+    sig { returns(::T.nilable(Schema::Props::FirstName)) }
     def first_name
     end
 
-    sig { params(first_name: T.nilable(Schema::Props::FirstName)).void }
+    sig { params(first_name: ::T.nilable(Schema::Props::FirstName)).void }
     def first_name=(first_name)
     end
 
-    sig { returns(T.nilable(Schema::Props::AB)) }
+    sig { returns(::T.nilable(Schema::Props::AB)) }
     def a_b
     end
 
-    sig { params(a_b: T.nilable(Schema::Props::AB)).void }
+    sig { params(a_b: ::T.nilable(Schema::Props::AB)).void }
     def a_b=(a_b)
     end
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_first_name(value)
     end
 
-    sig { params(value: T.anything).returns(T.anything) }
+    sig { params(value: ::T.anything).returns(::T.anything) }
     def self.coerce_a_b(value)
     end
 
-    sig { params(hash: T::Hash[String, T.anything]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Schema) }
     def self.from_h(hash)
     end
 
-    sig { returns(T::Hash[String, T.anything]) }
+    sig { returns(::T::Hash[String, ::T.anything]) }
     def to_h
     end
   end

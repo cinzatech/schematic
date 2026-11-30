@@ -6,7 +6,7 @@
 
 module <%= @document_module %>
 <%= declaration_open %>
-    extend T::Sig
+    extend ::T::Sig
     <% unless @property_keys.empty? %>
     <%= original_keys_constant %>
 
@@ -14,7 +14,7 @@ module <%= @document_module %>
     def initialize<%= constructor_arguments %>
       <%= constructor_assignments %>
       <% unless immutable? || @additional_properties.nil? %>
-      @_extra = T.let({}, T::Hash[String, <%= sorbet_additional_properties_type %>])
+      @_extra = ::T.let({}, ::T::Hash[String, <%= sorbet_additional_properties_type %>])
       <% end %>
     end
 

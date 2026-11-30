@@ -2,41 +2,44 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let(
+      ::T.let(
         { "firstName" => :first_name, "lastName" => :last_name }.freeze,
-        T::Hash[String, Symbol]
+        ::T::Hash[String, Symbol]
       )
 
     sig do
-      params(first_name: T.nilable(String), last_name: T.nilable(String)).void
+      params(
+        first_name: ::T.nilable(String),
+        last_name: ::T.nilable(String)
+      ).void
     end
     def initialize(first_name: nil, last_name: nil)
       @first_name = first_name
       @last_name = last_name
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :first_name
 
-    sig { returns(T.nilable(String)) }
+    sig { returns(::T.nilable(String)) }
     attr_accessor :last_name
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance = new(first_name: hash["firstName"], last_name: hash["lastName"])
 
@@ -48,7 +51,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["firstName"] = @first_name unless @first_name.nil?

@@ -311,7 +311,7 @@ class TestDslRuntime < Minitest::Test
       }
     JSON
     flavours = %w[dsl_plain_ruby dsl_sorbet_ruby dsl_rbi dsl_rbs]
-    sig = "sig { params(value: String).returns(T.self_type) }"
+    sig = "sig { params(value: String).returns(::T.self_type) }"
     expected = {
       "dsl_plain_ruby" => ["def name(value)"],
       "dsl_sorbet_ruby" => [sig, "def name(value)"],

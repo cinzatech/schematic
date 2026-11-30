@@ -4,10 +4,10 @@ require_relative "coercion_helper"
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let(
+      ::T.let(
         {
           "log" => :log,
           "window" => :window,
@@ -15,16 +15,16 @@ module M
           "milestone" => :milestone,
           "amount" => :amount
         }.freeze,
-        T::Hash[String, Symbol]
+        ::T::Hash[String, Symbol]
       )
 
     sig do
       params(
-        log: T.nilable(T::Array[Time]),
-        window: T.nilable(T::Array[T.any(Date, Time)]),
-        rates: T.nilable(T::Hash[String, Time]),
-        milestone: T.nilable(T.any(Date, Integer)),
-        amount: T.nilable(T.any(Time, Schema::Defs::Money))
+        log: ::T.nilable(::T::Array[Time]),
+        window: ::T.nilable(::T::Array[::T.any(Date, Time)]),
+        rates: ::T.nilable(::T::Hash[String, Time]),
+        milestone: ::T.nilable(::T.any(Date, Integer)),
+        amount: ::T.nilable(::T.any(Time, Schema::Defs::Money))
       ).void
     end
     def initialize(
@@ -40,35 +40,37 @@ module M
       @milestone = milestone
       @amount = amount
 
-      @_extra = T.let({}, T::Hash[String, T.nilable(Date)])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.nilable(Date)])
     end
 
-    sig { returns(T.nilable(T::Array[Time])) }
+    sig { returns(::T.nilable(::T::Array[Time])) }
     attr_accessor :log
 
-    sig { returns(T.nilable(T::Array[T.any(Date, Time)])) }
+    sig { returns(::T.nilable(::T::Array[::T.any(Date, Time)])) }
     attr_accessor :window
 
-    sig { returns(T.nilable(T::Hash[String, Time])) }
+    sig { returns(::T.nilable(::T::Hash[String, Time])) }
     attr_accessor :rates
 
-    sig { returns(T.nilable(T.any(Date, Integer))) }
+    sig { returns(::T.nilable(::T.any(Date, Integer))) }
     attr_accessor :milestone
 
-    sig { returns(T.nilable(T.any(Time, Schema::Defs::Money))) }
+    sig { returns(::T.nilable(::T.any(Time, Schema::Defs::Money))) }
     attr_accessor :amount
 
-    sig { params(key: String).returns(T.nilable(Date)) }
+    sig { params(key: String).returns(::T.nilable(Date)) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.nilable(Date)).returns(T.nilable(Date)) }
+    sig do
+      params(key: String, value: ::T.nilable(Date)).returns(::T.nilable(Date))
+    end
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_log(value)
       ::M::CoercionHelper.coerce_spec(
         value,
@@ -76,7 +78,7 @@ module M
       )
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_window(value)
       ::M::CoercionHelper.coerce_spec(
         value,
@@ -94,7 +96,7 @@ module M
       )
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_rates(value)
       ::M::CoercionHelper.coerce_spec(
         value,
@@ -102,12 +104,12 @@ module M
       )
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_milestone(value)
       ::M::CoercionHelper::Coercers::Date.coerce(value)
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_amount(value)
       ::M::CoercionHelper.coerce_spec(
         value,
@@ -121,7 +123,7 @@ module M
       )
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance =
         new(
@@ -140,7 +142,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["log"] = self.class.coerce_log(@log) unless @log.nil?
@@ -154,7 +156,7 @@ module M
       result
     end
 
-    sig { params(value: T.untyped).returns(T.untyped) }
+    sig { params(value: ::T.untyped).returns(::T.untyped) }
     def self.coerce_extra(value)
       ::M::CoercionHelper.coerce_spec(
         value,

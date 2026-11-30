@@ -8,7 +8,7 @@ module Schematrix
         include TypeComposer
 
         # Sorbet's spelling of the unconstrained type.
-        SORBET_TYPE_ANYTHING = "T.anything"
+        SORBET_TYPE_ANYTHING = "::T.anything"
 
         def untyped = SORBET_TYPE_ANYTHING
 
@@ -29,15 +29,15 @@ module Schematrix
           scalar_type(base_type, schema.format)
         end
 
-        def array_of(element) = "T::Array[#{element}]"
+        def array_of(element) = "::T::Array[#{element}]"
 
-        def string_keyed_hash(value) = "T::Hash[String, #{value}]"
+        def string_keyed_hash(value) = "::T::Hash[String, #{value}]"
 
         def null_only_type = "NilClass"
 
         # Absence renders through T.nilable; union and intersection
         # terms stay grouped by their constructors
-        def nilable_type(combined) = "T.nilable(#{combined})"
+        def nilable_type(combined) = "::T.nilable(#{combined})"
 
         # Absence under the maybe option renders through the Maybe
         # generic; the nilability of the value itself stays inside
@@ -46,9 +46,9 @@ module Schematrix
 
         def element_union(combined, _terms) = combined
 
-        def join_union(types) = "T.any(#{types.join(", ")})"
+        def join_union(types) = "::T.any(#{types.join(", ")})"
 
-        def join_intersection(types) = "T.all(#{types.join(", ")})"
+        def join_intersection(types) = "::T.all(#{types.join(", ")})"
 
         def sorbet_additional_properties_type
           @sorbet_additional_properties_type ||=
@@ -59,7 +59,7 @@ module Schematrix
         # names it: constructor, copier, and the protected reader all
         # share it.
         def sorbet_catch_all_type
-          "T::Hash[String, #{sorbet_additional_properties_type}]"
+          "::T::Hash[String, #{sorbet_additional_properties_type}]"
         end
 
         def sorbet_coercion_signature
@@ -87,14 +87,14 @@ module Schematrix
         def sorbet_from_h_signature
           [
             "sig do",
-            "  params(hash: T::Hash[String, #{SORBET_TYPE_ANYTHING}])",
+            "  params(hash: ::T::Hash[String, #{SORBET_TYPE_ANYTHING}])",
             "    .returns(#{own_class_name})",
             "end",
           ].join("\n")
         end
 
         def sorbet_to_h_signature
-          "sig { returns(T::Hash[String, #{SORBET_TYPE_ANYTHING}]) }"
+          "sig { returns(::T::Hash[String, #{SORBET_TYPE_ANYTHING}]) }"
         end
 
         def sorbet_constructor_signature_params
@@ -125,15 +125,15 @@ module Schematrix
           unless @additional_properties.nil?
             entries << "_extra: #{sorbet_catch_all_type}"
           end
-          return "sig { returns(T.self_type) }" if entries.empty?
+          return "sig { returns(::T.self_type) }" if entries.empty?
 
-          "sig { params(#{entries.join(", ")}).returns(T.self_type) }"
+          "sig { params(#{entries.join(", ")}).returns(::T.self_type) }"
         end
 
         # The equality signature: the other side stays top, since the
         # body narrows it with the is_a? guard.
         def sorbet_equality_signature
-          "sig { params(other: #{SORBET_TYPE_ANYTHING}).returns(T::Boolean) }"
+          "sig { params(other: #{SORBET_TYPE_ANYTHING}).returns(::T::Boolean) }"
         end
 
         def sorbet_hash_signature

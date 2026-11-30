@@ -2,31 +2,32 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
-    ORIGINAL_KEYS = T.let({ "vocab" => :vocab }.freeze, T::Hash[String, Symbol])
+    ORIGINAL_KEYS =
+      ::T.let({ "vocab" => :vocab }.freeze, ::T::Hash[String, Symbol])
 
-    sig { params(vocab: T.nilable(T::Hash[String, T::Boolean])).void }
+    sig { params(vocab: ::T.nilable(::T::Hash[String, ::T::Boolean])).void }
     def initialize(vocab: nil)
       @vocab = vocab
 
-      @_extra = T.let({}, T::Hash[String, T.anything])
+      @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
     end
 
-    sig { returns(T.nilable(T::Hash[String, T::Boolean])) }
+    sig { returns(::T.nilable(::T::Hash[String, ::T::Boolean])) }
     attr_accessor :vocab
 
-    sig { params(key: String).returns(T.anything) }
+    sig { params(key: String).returns(::T.anything) }
     def [](key)
       @_extra[key]
     end
 
-    sig { params(key: String, value: T.anything).returns(T.anything) }
+    sig { params(key: String, value: ::T.anything).returns(::T.anything) }
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance = new(vocab: hash["vocab"])
 
@@ -38,7 +39,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["vocab"] = @vocab unless @vocab.nil?

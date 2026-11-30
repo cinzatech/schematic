@@ -168,6 +168,32 @@ class TestNames < Minitest::Test
     end
   end
 
+  def test_sorbet_output_spells_t_from_the_root
+    with_areas do |dir, inputs|
+      out = File.join(dir, "out")
+      generators = [
+        G::SorbetRuby.new(
+          out,
+          "Contracts",
+          optionals: :maybe,
+          names: AreaNames.new("Contracts"),
+        ),
+        G::SorbetRubyEnums.new(out, "Contracts"),
+        G::Rbi.new(out, "Contracts"),
+        G::DslSorbetRuby.new(out, "Contracts"),
+        G::DslRbi.new(out, "Contracts"),
+      ]
+      Schematrix.generate(generators:, input_files: inputs)
+
+      bare = /(?<![:\w])T(::|\.)\w/
+      Dir[File.join(out, "**/*.{rb,rbi}")].each do |file|
+        code = File.readlines(file).grep_v(/\A\s*#/).join
+
+        refute_match bare, code, file
+      end
+    end
+  end
+
   def test_the_names_of_one_generator_apply_to_the_run
     with_areas do |dir, inputs|
       out = File.join(dir, "out")

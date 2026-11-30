@@ -2,27 +2,29 @@
 
 module M
   class Schema
-    extend T::Sig
+    extend ::T::Sig
 
     ORIGINAL_KEYS =
-      T.let({ "always" => :always }.freeze, T::Hash[String, Symbol])
+      ::T.let({ "always" => :always }.freeze, ::T::Hash[String, Symbol])
 
-    sig { params(always: T.nilable(T::Boolean)).void }
+    sig { params(always: ::T.nilable(::T::Boolean)).void }
     def initialize(always: nil)
       @always = always
 
       @_extra =
-        T.let(
+        ::T.let(
           {},
-          T::Hash[String, T.nilable(T.any(String, Schema::Defs::Thing))]
+          ::T::Hash[String, ::T.nilable(::T.any(String, Schema::Defs::Thing))]
         )
     end
 
-    sig { returns(T.nilable(T::Boolean)) }
+    sig { returns(::T.nilable(::T::Boolean)) }
     attr_accessor :always
 
     sig do
-      params(key: String).returns(T.nilable(T.any(String, Schema::Defs::Thing)))
+      params(key: String).returns(
+        ::T.nilable(::T.any(String, Schema::Defs::Thing))
+      )
     end
     def [](key)
       @_extra[key]
@@ -31,14 +33,14 @@ module M
     sig do
       params(
         key: String,
-        value: T.nilable(T.any(String, Schema::Defs::Thing))
-      ).returns(T.nilable(T.any(String, Schema::Defs::Thing)))
+        value: ::T.nilable(::T.any(String, Schema::Defs::Thing))
+      ).returns(::T.nilable(::T.any(String, Schema::Defs::Thing)))
     end
     def []=(key, value)
       @_extra[key] = value
     end
 
-    sig { params(hash: T::Hash[String, T.untyped]).returns(Schema) }
+    sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Schema) }
     def self.from_h(hash)
       instance = new(always: hash["always"])
 
@@ -50,7 +52,7 @@ module M
       instance
     end
 
-    sig { returns(T::Hash[String, T.untyped]) }
+    sig { returns(::T::Hash[String, ::T.untyped]) }
     def to_h
       result = {}
       result["always"] = @always unless @always.nil?

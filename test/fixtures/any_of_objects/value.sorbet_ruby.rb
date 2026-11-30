@@ -4,39 +4,39 @@ module M
   class Schema
     module Props
       class Value
-        extend T::Sig
+        extend ::T::Sig
 
         ORIGINAL_KEYS =
-          T.let(
+          ::T.let(
             { "name" => :name, "age" => :age }.freeze,
-            T::Hash[String, Symbol]
+            ::T::Hash[String, Symbol]
           )
 
-        sig { params(name: T.untyped, age: T.untyped).void }
+        sig { params(name: ::T.untyped, age: ::T.untyped).void }
         def initialize(name: nil, age: nil)
           @name = name
           @age = age
 
-          @_extra = T.let({}, T::Hash[String, T.anything])
+          @_extra = ::T.let({}, ::T::Hash[String, ::T.anything])
         end
 
-        sig { returns(T.untyped) }
+        sig { returns(::T.untyped) }
         attr_accessor :name
 
-        sig { returns(T.untyped) }
+        sig { returns(::T.untyped) }
         attr_accessor :age
 
-        sig { params(key: String).returns(T.anything) }
+        sig { params(key: String).returns(::T.anything) }
         def [](key)
           @_extra[key]
         end
 
-        sig { params(key: String, value: T.anything).returns(T.anything) }
+        sig { params(key: String, value: ::T.anything).returns(::T.anything) }
         def []=(key, value)
           @_extra[key] = value
         end
 
-        sig { params(hash: T::Hash[String, T.untyped]).returns(Value) }
+        sig { params(hash: ::T::Hash[String, ::T.untyped]).returns(Value) }
         def self.from_h(hash)
           instance = new(name: hash["name"], age: hash["age"])
 
@@ -48,7 +48,7 @@ module M
           instance
         end
 
-        sig { returns(T::Hash[String, T.untyped]) }
+        sig { returns(::T::Hash[String, ::T.untyped]) }
         def to_h
           result = {}
           result["name"] = @name unless @name.nil?

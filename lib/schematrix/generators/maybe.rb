@@ -70,40 +70,40 @@ module Schematrix
 
           module #{@module_name}
             module Maybe
-              extend T::Sig
-              extend T::Generic
-              extend T::Helpers
+              extend ::T::Sig
+              extend ::T::Generic
+              extend ::T::Helpers
 
               interface!
               sealed!
 
               Value = type_member(:out)
 
-              sig { type_parameters(:V).params(value: T.type_parameter(:V)).returns(Maybe[T.type_parameter(:V)]) }
+              sig { type_parameters(:V).params(value: ::T.type_parameter(:V)).returns(Maybe[::T.type_parameter(:V)]) }
               def self.from(value); end
 
               sig { returns(Absent) }
               def self.empty; end
 
-              sig { abstract.returns(T::Boolean) }
+              sig { abstract.returns(::T::Boolean) }
               def present?; end
 
-              sig { abstract.returns(T::Boolean) }
+              sig { abstract.returns(::T::Boolean) }
               def absent?; end
 
-              sig { abstract.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.any(Value, T.type_parameter(:D))) }
+              sig { abstract.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.any(Value, ::T.type_parameter(:D))) }
               def or_default(default); end
 
-              sig { abstract.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+              sig { abstract.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
               def when_present(&block); end
 
-              sig { abstract.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
+              sig { abstract.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
               def map(&block); end
 
               class Present
-                extend T::Sig
-                extend T::Generic
-                extend T::Helpers
+                extend ::T::Sig
+                extend ::T::Generic
+                extend ::T::Helpers
                 include Maybe
 
                 final!
@@ -122,16 +122,16 @@ module Schematrix
                 sig(:final) { override.returns(FalseClass) }
                 def absent?; end
 
-                sig(:final) { override.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.any(Value, T.type_parameter(:D))) }
+                sig(:final) { override.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.any(Value, ::T.type_parameter(:D))) }
                 def or_default(default); end
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
                 def when_present(&block); end
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
                 def map(&block); end
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
                 def ==(other); end
 
                 sig(:final) { returns(Integer) }
@@ -139,14 +139,14 @@ module Schematrix
               end
 
               class Absent
-                extend T::Sig
-                extend T::Generic
-                extend T::Helpers
+                extend ::T::Sig
+                extend ::T::Generic
+                extend ::T::Helpers
                 include Maybe
 
                 final!
 
-                Value = type_member(:out) { { fixed: T.noreturn } }
+                Value = type_member(:out) { { fixed: ::T.noreturn } }
 
                 sig(:final) { override.returns(FalseClass) }
                 def present?; end
@@ -154,22 +154,22 @@ module Schematrix
                 sig(:final) { override.returns(TrueClass) }
                 def absent?; end
 
-                sig(:final) { override.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.type_parameter(:D)) }
+                sig(:final) { override.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.type_parameter(:D)) }
                 def or_default(default); end
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
                 def when_present(&block); end
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
                 def map(&block); end
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
                 def ==(other); end
 
                 sig(:final) { returns(Integer) }
                 def hash; end
 
-                INSTANCE = T.let(new.freeze, Absent)
+                INSTANCE = ::T.let(new.freeze, Absent)
               end
             end
           end
@@ -184,18 +184,18 @@ module Schematrix
             # A value that may be absent. Absent means the document had no key;
             # Present(nil) means the key was there with a null.
             module Maybe
-              extend T::Sig
-              extend T::Generic
-              extend T::Helpers
+              extend ::T::Sig
+              extend ::T::Generic
+              extend ::T::Helpers
 
               interface!
               sealed!
 
               Value = type_member(:out)
 
-              sig { type_parameters(:V).params(value: T.type_parameter(:V)).returns(Maybe[T.type_parameter(:V)]) }
+              sig { type_parameters(:V).params(value: ::T.type_parameter(:V)).returns(Maybe[::T.type_parameter(:V)]) }
               def self.from(value)
-                Present[T.type_parameter(:V)].new(value)
+                Present[::T.type_parameter(:V)].new(value)
               end
 
               sig { returns(Absent) }
@@ -203,25 +203,25 @@ module Schematrix
                 Absent::INSTANCE
               end
 
-              sig { abstract.returns(T::Boolean) }
+              sig { abstract.returns(::T::Boolean) }
               def present?; end
 
-              sig { abstract.returns(T::Boolean) }
+              sig { abstract.returns(::T::Boolean) }
               def absent?; end
 
-              sig { abstract.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.any(Value, T.type_parameter(:D))) }
+              sig { abstract.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.any(Value, ::T.type_parameter(:D))) }
               def or_default(default); end
 
-              sig { abstract.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+              sig { abstract.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
               def when_present(&block); end
 
-              sig { abstract.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
+              sig { abstract.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
               def map(&block); end
 
               class Present
-                extend T::Sig
-                extend T::Generic
-                extend T::Helpers
+                extend ::T::Sig
+                extend ::T::Generic
+                extend ::T::Helpers
                 include Maybe
 
                 final!
@@ -243,19 +243,19 @@ module Schematrix
                 sig(:final) { override.returns(FalseClass) }
                 def absent? = false
 
-                sig(:final) { override.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.any(Value, T.type_parameter(:D))) }
+                sig(:final) { override.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.any(Value, ::T.type_parameter(:D))) }
                 def or_default(default) = @value
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
                 def when_present(&block) = yield(@value)
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
-                def map(&block) = Present[T.type_parameter(:R)].new(yield(@value))
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
+                def map(&block) = Present[::T.type_parameter(:R)].new(yield(@value))
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
-                def ==(other) = other.is_a?(Present) && T.unsafe(other.value) == @value
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
+                def ==(other) = other.is_a?(Present) && ::T.unsafe(other.value) == @value
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
                 def eql?(other) = self.==(other)
 
                 sig(:final) { returns(Integer) }
@@ -263,14 +263,14 @@ module Schematrix
               end
 
               class Absent
-                extend T::Sig
-                extend T::Generic
-                extend T::Helpers
+                extend ::T::Sig
+                extend ::T::Generic
+                extend ::T::Helpers
                 include Maybe
 
                 final!
 
-                Value = type_member(:out) { { fixed: T.noreturn } }
+                Value = type_member(:out) { { fixed: ::T.noreturn } }
 
                 sig(:final) { override.returns(FalseClass) }
                 def present? = false
@@ -278,25 +278,25 @@ module Schematrix
                 sig(:final) { override.returns(TrueClass) }
                 def absent? = true
 
-                sig(:final) { override.type_parameters(:D).params(default: T.type_parameter(:D)).returns(T.type_parameter(:D)) }
+                sig(:final) { override.type_parameters(:D).params(default: ::T.type_parameter(:D)).returns(::T.type_parameter(:D)) }
                 def or_default(default) = default
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(T.nilable(T.type_parameter(:R))) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(::T.nilable(::T.type_parameter(:R))) }
                 def when_present(&block) = nil
 
-                sig(:final) { override.type_parameters(:R).params(block: T.proc.params(value: Value).returns(T.type_parameter(:R))).returns(Maybe[T.type_parameter(:R)]) }
+                sig(:final) { override.type_parameters(:R).params(block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))).returns(Maybe[::T.type_parameter(:R)]) }
                 def map(&block) = self
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
                 def ==(other) = other.is_a?(Absent)
 
-                sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+                sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
                 def eql?(other) = self.==(other)
 
                 sig(:final) { returns(Integer) }
                 def hash = Absent.hash
 
-                INSTANCE = T.let(new.freeze, Absent)
+                INSTANCE = ::T.let(new.freeze, Absent)
               end
             end
           end

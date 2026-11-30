@@ -6,31 +6,31 @@ module M
       class Child
         ORIGINAL_KEYS = { "value" => :value }.freeze
 
-        sig { params(value: T.nilable(String)).void }
+        sig { params(value: ::T.nilable(String)).void }
         def initialize(value: nil)
         end
 
-        sig { returns(T.nilable(String)) }
+        sig { returns(::T.nilable(String)) }
         def value
         end
 
-        sig { params(value: T.nilable(String)).void }
+        sig { params(value: ::T.nilable(String)).void }
         def value=(value)
         end
 
-        sig { params(key: String).returns(T.anything) }
+        sig { params(key: String).returns(::T.anything) }
         def [](key)
         end
 
-        sig { params(key: String, value: T.anything).returns(T.anything) }
+        sig { params(key: String, value: ::T.anything).returns(::T.anything) }
         def []=(key, value)
         end
 
-        sig { params(hash: T::Hash[String, T.anything]).returns(Child) }
+        sig { params(hash: ::T::Hash[String, ::T.anything]).returns(Child) }
         def self.from_h(hash)
         end
 
-        sig { returns(T::Hash[String, T.anything]) }
+        sig { returns(::T::Hash[String, ::T.anything]) }
         def to_h
         end
       end

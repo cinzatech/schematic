@@ -5,9 +5,9 @@
 
 module M
   module Maybe
-    extend T::Sig
-    extend T::Generic
-    extend T::Helpers
+    extend ::T::Sig
+    extend ::T::Generic
+    extend ::T::Helpers
 
     interface!
     sealed!
@@ -16,8 +16,8 @@ module M
 
     sig do
       type_parameters(:V)
-        .params(value: T.type_parameter(:V))
-        .returns(Maybe[T.type_parameter(:V)])
+        .params(value: ::T.type_parameter(:V))
+        .returns(Maybe[::T.type_parameter(:V)])
     end
     def self.from(value)
     end
@@ -26,19 +26,19 @@ module M
     def self.empty
     end
 
-    sig { abstract.returns(T::Boolean) }
+    sig { abstract.returns(::T::Boolean) }
     def present?
     end
 
-    sig { abstract.returns(T::Boolean) }
+    sig { abstract.returns(::T::Boolean) }
     def absent?
     end
 
     sig do
       abstract
         .type_parameters(:D)
-        .params(default: T.type_parameter(:D))
-        .returns(T.any(Value, T.type_parameter(:D)))
+        .params(default: ::T.type_parameter(:D))
+        .returns(::T.any(Value, ::T.type_parameter(:D)))
     end
     def or_default(default)
     end
@@ -47,9 +47,9 @@ module M
       abstract
         .type_parameters(:R)
         .params(
-          block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+          block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
         )
-        .returns(T.nilable(T.type_parameter(:R)))
+        .returns(::T.nilable(::T.type_parameter(:R)))
     end
     def when_present(&block)
     end
@@ -58,17 +58,17 @@ module M
       abstract
         .type_parameters(:R)
         .params(
-          block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+          block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
         )
-        .returns(Maybe[T.type_parameter(:R)])
+        .returns(Maybe[::T.type_parameter(:R)])
     end
     def map(&block)
     end
 
     class Present
-      extend T::Sig
-      extend T::Generic
-      extend T::Helpers
+      extend ::T::Sig
+      extend ::T::Generic
+      extend ::T::Helpers
       include Maybe
 
       final!
@@ -93,8 +93,8 @@ module M
       sig(:final) do
         override
           .type_parameters(:D)
-          .params(default: T.type_parameter(:D))
-          .returns(T.any(Value, T.type_parameter(:D)))
+          .params(default: ::T.type_parameter(:D))
+          .returns(::T.any(Value, ::T.type_parameter(:D)))
       end
       def or_default(default)
       end
@@ -103,9 +103,9 @@ module M
         override
           .type_parameters(:R)
           .params(
-            block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+            block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
           )
-          .returns(T.nilable(T.type_parameter(:R)))
+          .returns(::T.nilable(::T.type_parameter(:R)))
       end
       def when_present(&block)
       end
@@ -114,14 +114,14 @@ module M
         override
           .type_parameters(:R)
           .params(
-            block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+            block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
           )
-          .returns(Maybe[T.type_parameter(:R)])
+          .returns(Maybe[::T.type_parameter(:R)])
       end
       def map(&block)
       end
 
-      sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+      sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
       def ==(other)
       end
 
@@ -131,14 +131,14 @@ module M
     end
 
     class Absent
-      extend T::Sig
-      extend T::Generic
-      extend T::Helpers
+      extend ::T::Sig
+      extend ::T::Generic
+      extend ::T::Helpers
       include Maybe
 
       final!
 
-      Value = type_member(:out) { { fixed: T.noreturn } }
+      Value = type_member(:out) { { fixed: ::T.noreturn } }
 
       sig(:final) { override.returns(FalseClass) }
       def present?
@@ -151,8 +151,8 @@ module M
       sig(:final) do
         override
           .type_parameters(:D)
-          .params(default: T.type_parameter(:D))
-          .returns(T.type_parameter(:D))
+          .params(default: ::T.type_parameter(:D))
+          .returns(::T.type_parameter(:D))
       end
       def or_default(default)
       end
@@ -161,9 +161,9 @@ module M
         override
           .type_parameters(:R)
           .params(
-            block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+            block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
           )
-          .returns(T.nilable(T.type_parameter(:R)))
+          .returns(::T.nilable(::T.type_parameter(:R)))
       end
       def when_present(&block)
       end
@@ -172,14 +172,14 @@ module M
         override
           .type_parameters(:R)
           .params(
-            block: T.proc.params(value: Value).returns(T.type_parameter(:R))
+            block: ::T.proc.params(value: Value).returns(::T.type_parameter(:R))
           )
-          .returns(Maybe[T.type_parameter(:R)])
+          .returns(Maybe[::T.type_parameter(:R)])
       end
       def map(&block)
       end
 
-      sig(:final) { params(other: T.untyped).returns(T::Boolean) }
+      sig(:final) { params(other: ::T.untyped).returns(::T::Boolean) }
       def ==(other)
       end
 
@@ -187,7 +187,7 @@ module M
       def hash
       end
 
-      INSTANCE = T.let(new.freeze, Absent)
+      INSTANCE = ::T.let(new.freeze, Absent)
     end
   end
 end
